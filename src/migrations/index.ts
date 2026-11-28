@@ -20,6 +20,7 @@ import * as migration_20261122_191635_dua from './20261122_191635_dua';
 import * as migration_20261122_211602_kitap_editor from './20261122_211602_kitap_editor';
 import * as migration_20261124_160225_video_metinleri from './20261124_160225_video_metinleri';
 import * as migration_20261128_213946_telif from './20261128_213946_telif';
+import * as migration_20261129_120000_aydinlatma_metni from './20261129_120000_aydinlatma_metni';
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261128_213946_telif.up,
     down: migration_20261128_213946_telif.down,
     name: '20261128_213946_telif'
+  },
+  {
+    up: migration_20261129_120000_aydinlatma_metni.up,
+    down: migration_20261129_120000_aydinlatma_metni.down,
+    name: '20261129_120000_aydinlatma_metni',
   },
 ];

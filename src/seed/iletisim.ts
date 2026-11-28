@@ -1,5 +1,6 @@
 import { METIN_KEYS, type MetinKey } from '@/globals/Iletisim'
 
+import { AYDINLATMA } from './aydinlatma'
 import { h2, p, root, text } from './lexical'
 
 /** tasarim/iletisim.html metinleri (Türkçe, tasarımla birebir); İngilizce ve Arapça yeni yazıldı. */
@@ -164,18 +165,6 @@ export const METINLER: Record<MetinKey, S> = {
     ar: 'حقوق النشر',
   },
 }
-
-const aydinlatma = (tr: string, en: string, ar: string) => ({
-  tr: root(p(text(tr))),
-  en: root(p(text(en))),
-  ar: root(p(text(ar))),
-})
-
-const AYDINLATMA = aydinlatma(
-  'Hukuki metin girilecek. Bu sayfa, aydınlatma metni yönetim panelinden girilene kadar yer tutucudur; bir hukuki metin değildir.',
-  'Legal text to be added. This page is a placeholder until the privacy notice is entered in the admin panel; it is not a legal text.',
-  'سيُضاف النص القانوني. هذه الصفحة نصّ مؤقّت إلى أن يُدخَل إشعار الخصوصية من لوحة الإدارة، وليست نصًّا قانونيًّا.',
-)
 
 /** Eserlerin ve görsellerin kullanım koşulları; JSON-LD'de görsellerin `license` adresi bu sayfadır. */
 export const TELIF: Record<keyof S, ReturnType<typeof root>> = {
