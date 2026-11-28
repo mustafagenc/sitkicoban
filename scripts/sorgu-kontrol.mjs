@@ -27,9 +27,9 @@ const PASSWORD = process.env.SEED_ADMIN_PASSWORD
 
 // src/i18n/config.ts ROUTES ile aynı: her sayfa üç dilde.
 const YOLLAR = {
-  tr: ['', 'eserler', 'kitaplar', 'yazilar', 'videolar', 'hayati', 'iletisim', 'iletisim/aydinlatma', 'bulten', 'bulten/onay'],
-  en: ['', 'works', 'books', 'writings', 'videos', 'biography', 'contact', 'contact/privacy', 'newsletter', 'newsletter/confirm'],
-  ar: ['', 'works', 'books', 'writings', 'videos', 'biography', 'contact', 'contact/privacy', 'newsletter', 'newsletter/confirm'],
+  tr: ['', 'eserler', 'kitaplar', 'yazilar', 'videolar', 'hayati', 'iletisim', 'iletisim/aydinlatma', 'iletisim/telif-haklari', 'bulten', 'bulten/onay'],
+  en: ['', 'works', 'books', 'writings', 'videos', 'biography', 'contact', 'contact/privacy', 'contact/copyright', 'newsletter', 'newsletter/confirm'],
+  ar: ['', 'works', 'books', 'writings', 'videos', 'biography', 'contact', 'contact/privacy', 'contact/copyright', 'newsletter', 'newsletter/confirm'],
 }
 const onEk = (l) => (l === 'tr' ? '' : `/${l}`)
 const SAYFALAR = Object.entries(YOLLAR).flatMap(([l, yollar]) => yollar.map((y) => `${onEk(l)}/${y}`.replace(/\/$/, '') || '/'))

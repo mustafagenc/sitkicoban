@@ -1343,6 +1343,7 @@ export interface Iletisim {
     eserHakkinda?: string | null;
     aydinlatmaBaslik?: string | null;
     iletisimeDon?: string | null;
+    telifBaslik?: string | null;
   };
   aydinlatmaMetni: {
     root: {
@@ -1359,6 +1360,24 @@ export interface Iletisim {
     };
     [k: string]: unknown;
   };
+  /**
+   * Eserlerin ve görsellerin kullanım koşulları. Google Görseller bu sayfayı görsellerin lisansı (license) olarak gösterir.
+   */
+  telifMetni?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1721,8 +1740,10 @@ export interface IletisimSelect<T extends boolean = true> {
         eserHakkinda?: T;
         aydinlatmaBaslik?: T;
         iletisimeDon?: T;
+        telifBaslik?: T;
       };
   aydinlatmaMetni?: T;
+  telifMetni?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

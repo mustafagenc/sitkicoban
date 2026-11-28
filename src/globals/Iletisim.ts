@@ -49,7 +49,8 @@ const LABELS = {
   formKullanilamaz: 'Form: gönderim kapalı',
   eserHakkinda: 'Eser sorusu hazır metni ({eser} eser adı yerine geçer)',
   aydinlatmaBaslik: 'Aydınlatma sayfası: başlık',
-  iletisimeDon: 'Aydınlatma sayfası: İletişim sayfasına dön',
+  iletisimeDon: 'Aydınlatma ve telif sayfaları: İletişim sayfasına dön',
+  telifBaslik: 'Telif hakları sayfası: başlık',
 } as const
 
 export type MetinKey = keyof typeof LABELS
@@ -119,6 +120,17 @@ export const Iletisim: GlobalConfig = {
       required: true,
       localized: true,
       editor: aydinlatmaEditor,
+    },
+    {
+      name: 'telifMetni',
+      label: 'Telif hakları metni',
+      type: 'richText',
+      localized: true,
+      editor: aydinlatmaEditor,
+      admin: {
+        description:
+          'Eserlerin ve görsellerin kullanım koşulları. Google Görseller bu sayfayı görsellerin lisansı (license) olarak gösterir.',
+      },
     },
   ],
 }

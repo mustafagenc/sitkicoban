@@ -99,7 +99,8 @@ export async function Footer({ locale, ui, ayarlar }: Omit<LayoutProps, 'activeK
             )}
           </div>
           <small className="telif">
-            {ui.footerTelif}
+            {/* Telif satırı, görsellerin kullanım koşullarına (JSON-LD `license`) bağlanır. */}
+            <Link href={localizedPath('telif', locale)}>{ui.footerTelif}</Link>
             {/* Ölçüm kimliği girilmemişse ne etiket ne bağlantı ne bildirim olur. */}
             {ayarlar.gaOlcumKimligi && (
               <>
