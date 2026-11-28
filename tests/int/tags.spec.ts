@@ -23,12 +23,12 @@ describe('pathsForTags', () => {
   })
 
   it('maps ui to every page in every locale', () => {
-    expect(pathsForTags(['ui'])).toHaveLength(30)
+    expect(pathsForTags(['ui'])).toHaveLength(33)
   })
 
   it('maps bulten to every page (footer link, home strip), confirm page included', () => {
     const p = pathsForTags(['bulten'])
-    expect(p).toHaveLength(30)
+    expect(p).toHaveLength(33)
     expect(p).toEqual(expect.arrayContaining(['/bulten', '/en/newsletter', '/ar/newsletter/confirm', '/', '/yazilar']))
   })
 
@@ -42,11 +42,12 @@ describe('pathsForTags', () => {
     expect(new Set(pathsForTags(['dersler']))).toEqual(new Set(['/', '/en', '/ar']))
   })
 
-  it('maps iletisim to contact and privacy pages', () => {
+  it('maps iletisim to contact, privacy and copyright pages', () => {
     expect(new Set(pathsForTags(TAGS_BY_SOURCE.iletisim))).toEqual(
       new Set([
         '/iletisim', '/en/contact', '/ar/contact',
         '/iletisim/aydinlatma', '/en/contact/privacy', '/ar/contact/privacy',
+        '/iletisim/telif-haklari', '/en/contact/copyright', '/ar/contact/copyright',
       ]),
     )
   })

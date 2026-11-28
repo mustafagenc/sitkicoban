@@ -23,6 +23,7 @@ const PAGE_FILES: Record<PageKey | 'yazi' | 'eser', string> = {
   hayati: 'hayati/page.tsx',
   iletisim: 'iletisim/page.tsx',
   aydinlatma: 'iletisim/aydinlatma/page.tsx',
+  telif: 'iletisim/telif/page.tsx',
   bulten: 'bulten/page.tsx',
   bultenOnay: 'bulten/onay/page.tsx',
   yazi: 'yazilar/[slug]/page.tsx',

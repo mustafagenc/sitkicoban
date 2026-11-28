@@ -124,6 +124,8 @@ function eserNesnesi(e: EserVerisi, locale: Locale): Record<string, unknown> {
   const sayfaUrl = e.slug ? base + eserPath(e.slug, locale) : undefined
   const bicimler = [e.tur, ...(e.yaziTurleri ?? [])].filter((x): x is string => Boolean(x))
   const tanim = e.aciklama || e.anlam
+  // Google Görseller: `license` kullanım koşulları, `acquireLicensePage` izin isteme (eser adıyla dolu iletişim formu).
+  const lisans = base + localizedPath('telif', locale)
   return {
     '@type': 'VisualArtwork',
     ...(sayfaUrl ? { '@id': `${sayfaUrl}#eser`, url: sayfaUrl, mainEntityOfPage: sayfaUrl } : {}),
@@ -131,6 +133,7 @@ function eserNesnesi(e: EserVerisi, locale: Locale): Record<string, unknown> {
     creator: sanatci,
     creditText: `Hattat ${SITE_NAME}`,
     copyrightNotice: `© ${SITE_NAME}`,
+    license: lisans,
     inLanguage: locale,
     image: {
       '@type': 'ImageObject',
@@ -139,6 +142,7 @@ function eserNesnesi(e: EserVerisi, locale: Locale): Record<string, unknown> {
       creator: sanatci,
       creditText: `Hattat ${SITE_NAME}`,
       copyrightNotice: `© ${SITE_NAME}`,
+      license: lisans,
       acquireLicensePage: `${base}${localizedPath('iletisim', locale)}?eser=${encodeURIComponent(e.baslik)}`,
       ...(e.width ? { width: e.width } : {}),
       ...(e.height ? { height: e.height } : {}),

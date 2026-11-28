@@ -60,6 +60,7 @@ const SAYFALAR: { key: PageKey; ad: string; not: string }[] = [
     ad: 'Privacy notice',
     not: 'KVKK privacy notice for the contact form, newsletter, browser notifications and comments',
   },
+  { key: 'telif', ad: 'Copyright', not: 'Copyright and terms of use for the works and their images; licensing via the contact form' },
 ]
 
 const DIL: Record<Locale, string> = { tr: 'Türkçe', en: 'English', ar: 'العربية' }

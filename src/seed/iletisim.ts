@@ -1,6 +1,6 @@
 import { METIN_KEYS, type MetinKey } from '@/globals/Iletisim'
 
-import { p, root, text } from './lexical'
+import { h2, p, root, text } from './lexical'
 
 /** tasarim/iletisim.html metinleri (Türkçe, tasarımla birebir); İngilizce ve Arapça yeni yazıldı. */
 
@@ -158,6 +158,11 @@ export const METINLER: Record<MetinKey, S> = {
     en: 'Back to the contact page',
     ar: 'العودة إلى صفحة الاتصال',
   },
+  telifBaslik: {
+    tr: 'Telif hakları',
+    en: 'Copyright',
+    ar: 'حقوق النشر',
+  },
 }
 
 const aydinlatma = (tr: string, en: string, ar: string) => ({
@@ -172,6 +177,34 @@ const AYDINLATMA = aydinlatma(
   'سيُضاف النص القانوني. هذه الصفحة نصّ مؤقّت إلى أن يُدخَل إشعار الخصوصية من لوحة الإدارة، وليست نصًّا قانونيًّا.',
 )
 
+/** Eserlerin ve görsellerin kullanım koşulları; JSON-LD'de görsellerin `license` adresi bu sayfadır. */
+export const TELIF: Record<keyof S, ReturnType<typeof root>> = {
+  tr: root(
+    p(text("Bu sitedeki hat eserleri, eserlerin fotoğrafları ve diğer görseller Hattat Sıtkı Çoban'a aittir ve telif hakkıyla korunur. Tüm hakları saklıdır.")),
+    h2('Görsellerin kullanımı'),
+    p(text('Görseller yazılı izin alınmadan çoğaltılamaz, basılamaz, değiştirilemez, satılamaz ve ticari amaçla kullanılamaz.')),
+    p(text('Haber, eleştiri, eğitim ya da tanıtım amacıyla yapılan alıntılarda eserin adı ile "Hattat Sıtkı Çoban" kaynak olarak belirtilmeli ve bu siteye bağlantı verilmelidir.')),
+    h2('İzin ve lisans'),
+    p(text('Bir eserin görselini kullanmak, basmak ya da eserin kendisini edinmek için iletişim sayfasındaki formdan yazabilirsiniz.')),
+  ),
+  en: root(
+    p(text('The calligraphy works, photographs of the works and other images on this site belong to calligrapher Sıtkı Çoban and are protected by copyright. All rights reserved.')),
+    h2('Use of images'),
+    p(text('The images may not be reproduced, printed, altered, sold or used for commercial purposes without written permission.')),
+    p(text('Quotations for news, criticism, education or promotion must credit the title of the work and "Calligrapher Sıtkı Çoban" as the source, with a link to this site.')),
+    h2('Permission and licensing'),
+    p(text('To use or print an image of a work, or to acquire the work itself, please write through the form on the contact page.')),
+  ),
+  ar: root(
+    p(text('الأعمال الخطية وصورها وسائر الصور المنشورة في هذا الموقع ملكٌ للخطاط سيتكي تشوبان، وهي محمية بحقوق النشر. جميع الحقوق محفوظة.')),
+    h2('استخدام الصور'),
+    p(text('لا يجوز نسخ الصور أو طباعتها أو تعديلها أو بيعها أو استخدامها لأغراض تجارية دون إذن خطي.')),
+    p(text('عند الاقتباس لأغراض إخبارية أو نقدية أو تعليمية أو تعريفية يجب ذكر اسم العمل و«الخطاط سيتكي تشوبان» مصدرًا، مع وضع رابط إلى هذا الموقع.')),
+    h2('الإذن والترخيص'),
+    p(text('لاستخدام صورة عمل أو طباعتها، أو لاقتناء العمل نفسه، يمكنكم الكتابة عبر النموذج في صفحة الاتصال.')),
+  ),
+}
+
 const metinler = (l: keyof S) => Object.fromEntries(METIN_KEYS.map((k) => [k, METINLER[k][l]]))
 
 export const SEED_ILETISIM = {
@@ -185,6 +218,7 @@ export const SEED_ILETISIM = {
     ],
     konular: [{ ad: 'Eser talebi', anahtar: 'eser' }, { ad: 'Meşk', anahtar: 'mesk' }, { ad: 'Söyleşi ve davet', anahtar: 'soylesi' }, { ad: 'Kitaplar ve yazılar', anahtar: 'kitaplar' }, { ad: 'Diğer', anahtar: 'diger' }],
     aydinlatmaMetni: AYDINLATMA.tr,
+    telifMetni: TELIF.tr,
     metinler: metinler('tr'),
   },
   en: {
@@ -203,6 +237,7 @@ export const SEED_ILETISIM = {
       { ad: 'Other', anahtar: 'diger' },
     ],
     aydinlatmaMetni: AYDINLATMA.en,
+    telifMetni: TELIF.en,
     metinler: metinler('en'),
   },
   ar: {
@@ -221,6 +256,7 @@ export const SEED_ILETISIM = {
       { ad: 'أخرى', anahtar: 'diger' },
     ],
     aydinlatmaMetni: AYDINLATMA.ar,
+    telifMetni: TELIF.ar,
     metinler: metinler('ar'),
   },
 }
