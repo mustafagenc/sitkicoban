@@ -132,8 +132,19 @@ describe('seo ve arama önizleme görseli', () => {
     expect(
       workAlt({ baslik: 'Su Kasîdesi', yaziTurleri: ["Rik'a"], tur: "Kıt'a", yil: '1441' }, 'tr'),
     ).toBe("Su Kasîdesi — Hattat Sıtkı Çoban (Rik'a · Kıt'a · 1441)")
-    expect(kisi({ locale: 'tr', ayarlar: { instagram: null, facebook: null, youtube: null } })).toMatchObject({
+    expect(
+      kisi({
+        locale: 'tr',
+        ayarlar: {
+          instagram: null,
+          facebook: null,
+          youtube: null,
+          pinterest: 'https://www.pinterest.com/hattatsitkicoban/',
+        },
+      }),
+    ).toMatchObject({
       knowsAbout: expect.arrayContaining(['Hüsn-i Hat', 'Celî Sülüs']),
+      sameAs: ['https://www.pinterest.com/hattatsitkicoban/'],
     })
   })
 })

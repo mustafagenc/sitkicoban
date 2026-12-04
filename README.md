@@ -15,7 +15,7 @@ veritabanından statik üretilir; yönetim paneli `/admin` altındadır.
 | Bülten | `/bulten` · `/newsletter`, onay `/bulten/onay` · `/newsletter/confirm` | Bülten |
 
 Arayüz metinleri `UI metinleri` (ve sayfaya özgü olanlar ilgili global) içindedir; sosyal bağlantılar
-(Instagram, Facebook, YouTube) ve formun hedef adresi `Site ayarları`ndadır.
+(Instagram, Facebook, YouTube, Pinterest) ve formun hedef adresi `Site ayarları`ndadır.
 
 `tasarim/` klasörü tasarım kaynağıdır (statik HTML); site ondan sunulmaz. Eski `/tasarim/*` kopyaları ve
 onları `public/` altına kopyalayan betik kaldırıldı. Logo `public/imza.png`, simge `public/favicon.svg`;

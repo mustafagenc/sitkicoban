@@ -15,13 +15,13 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   )
 }
 
-const sosyal = (a: Pick<SiteAyarlari, 'instagram' | 'facebook' | 'youtube'>) =>
-  [a.instagram, a.facebook, a.youtube].filter((x): x is string => Boolean(x))
+const sosyal = (a: Pick<SiteAyarlari, 'instagram' | 'facebook' | 'youtube' | 'pinterest'>) =>
+  [a.instagram, a.facebook, a.youtube, a.pinterest].filter((x): x is string => Boolean(x))
 
 /** Sıtkı Çoban'ı tanımlayan Person; ana sayfa ve Hayatı'nda kullanılır. */
 export function kisi(opts: {
   locale: Locale
-  ayarlar: Pick<SiteAyarlari, 'instagram' | 'facebook' | 'youtube'>
+  ayarlar: Pick<SiteAyarlari, 'instagram' | 'facebook' | 'youtube' | 'pinterest'>
   unvanlar?: string | null
   aciklama?: string | null
   portre?: string | null

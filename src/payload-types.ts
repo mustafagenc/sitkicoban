@@ -1053,6 +1053,7 @@ export interface SiteAyarlari {
   instagram?: string | null;
   facebook?: string | null;
   youtube?: string | null;
+  pinterest?: string | null;
   formHedefEposta?: string | null;
   /**
    * G-XXXXXXXXXX biçiminde. Boş bırakılırsa ölçüm yapılmaz ve çerez bildirimi gösterilmez.
@@ -1504,6 +1505,7 @@ export interface SiteAyarlariSelect<T extends boolean = true> {
   instagram?: T;
   facebook?: T;
   youtube?: T;
+  pinterest?: T;
   formHedefEposta?: T;
   gaOlcumKimligi?: T;
   cerez?:

@@ -15,6 +15,7 @@ export const SiteAyarlari: GlobalConfig = {
     { name: 'instagram', label: 'Instagram', type: 'text' },
     { name: 'facebook', label: 'Facebook', type: 'text' },
     { name: 'youtube', label: 'YouTube', type: 'text' },
+    { name: 'pinterest', label: 'Pinterest', type: 'text' },
     { name: 'formHedefEposta', label: 'İletişim formu hedef e-postası', type: 'text' },
     {
       name: 'gaOlcumKimligi',
