@@ -418,6 +418,7 @@ export async function seed(payload: Payload, opts: { root?: string } = {}): Prom
       instagram: 'https://www.instagram.com/hattatstkcoban/',
       facebook: 'https://www.facebook.com/s.tk.coban.619408',
       youtube: 'https://www.youtube.com/@HattatSitkiCoban',
+      pinterest: 'https://www.pinterest.com/hattatsitkicoban/',
     },
     locale: LOCALE,
     context: ctx(),

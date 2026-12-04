@@ -87,6 +87,7 @@ export async function GET(): Promise<Response> {
       instagram: bos(ayarlar.instagram),
       facebook: bos(ayarlar.facebook),
       youtube: bos(ayarlar.youtube),
+      pinterest: bos(ayarlar.pinterest),
       iletisimFormu: base + localizedPath('iletisim', 'tr'),
     },
   }

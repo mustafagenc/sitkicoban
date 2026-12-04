@@ -475,7 +475,12 @@ export function llmsFullTxt(v: LlmsFullVeri): string {
   const eposta = satir(a?.eposta)
   out.push('## Contact', '', `- Contact form: ${sayfaUrl(base, 'iletisim', 'en')}`)
   if (eposta) out.push(`- E-mail: ${eposta}`)
-  out.push(...alan('Instagram', a?.instagram), ...alan('Facebook', a?.facebook), ...alan('YouTube', a?.youtube))
+  out.push(
+    ...alan('Instagram', a?.instagram),
+    ...alan('Facebook', a?.facebook),
+    ...alan('YouTube', a?.youtube),
+    ...alan('Pinterest', a?.pinterest),
+  )
   out.push(`- Newsletter: ${sayfaUrl(base, 'bulten', 'en')}`, '')
 
   out.push(
